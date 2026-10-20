@@ -42,6 +42,7 @@
 - Feature scaling parameters (Min-Max or Standard Scaler statistics) must be fitted **strictly on the 80 training engines**.
 - Scaling parameters are transformed out-of-sample onto validation and test trajectories.
 - Fitting scalers on the full dataset or re-fitting per window is strictly prohibited.
+- **Target Scaling (Neural Architectures):** Capped RUL targets are scaled to $[0, 1]$ (divided by $125.0$) during training. Predictions are unscaled (multiplied by $125.0$) before evaluation metrics are calculated.
 
 ---
 
