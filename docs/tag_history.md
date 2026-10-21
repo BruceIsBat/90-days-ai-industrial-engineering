@@ -1,26 +1,37 @@
 # Tag history and execution disclosures (2026-10-20)
 
 ## Tag
-`prereg-v1` points at 2653e91. That commit holds the stale rule
-(baseline 19.4891, target 18.5146). The corrected rule (baseline 17.5434,
-target 16.6662) is in 8868379 / c03885f / 4041aef. Decision: add
-`prereg-v1.1` on the finished prereg; do not rewrite the pushed tag.
+`prereg-v1` points at 2653e91, which holds the stale rule (baseline
+19.4891, target 18.5146). The corrected rule (baseline 17.5434, target
+16.6662) is in 8868379 / c03885f / 4041aef. Decision: add `prereg-v1.1`
+on the finished prereg; the pushed tag is not rewritten.
 
-## Ledger rows run before the tag was correct (results.csv line numbers)
+## Ledger rows (results.csv line numbers)
 - Line 2, 2026-10-09, 37413d2-dirty: LightGBM seed 42, 19.489.
 - Line 3, 2026-10-10, 131254c (clean): LightGBM seed 42, 19.4891,
   50-trial Optuna run. Source of the stale baseline.
 - Lines 4-21, 2026-10-10, 131254c-dirty: LightGBM seeds 42-46.
 - Lines 52-53, 2026-10-19, c03885f-dirty: LightGBM 5-seed ensemble
   (capped RMSE 17.5434, NASA 856.05). No uncapped ensemble row yet.
-- Line 54, 2026-10-20, 4041aef-dirty: LSTM seed 42, test capped RMSE
+- Line 54, 2026-10-20 06:00, 4041aef-dirty: LSTM seed 42, capped RMSE
   40.4543. Exploratory; behaviour not yet understood.
-  - Output is the constant 79.9896 for all 100 test engines.
+  - Output was the constant 79.9896 for all 100 test engines (std 0.0000).
+    The saved predictions were later overwritten, so these numbers exist
+    only here.
   - Equals no label mean computed: 86.83 (rows), 87.45 (train split),
     81.48 (sequence windows), 74.45 (test).
   - Mask is not passed to the model (verified). Not the cause of the
-    constant test output: test windows are unpadded (min test length 31, L=30).
+    constant test output: test windows are unpadded (min length 31, L=30).
+- Line 55, 2026-10-20 18:28, 4041aef-dirty: LSTM seed 42 with targets
+  scaled y/125, predictions rescaled to cycles. Capped RMSE 13.9735,
+  NASA 389.50 (terminal only, not in the ledger). Predictions: std 40.16,
+  range 7.7-122.1, n=100. Exploratory, one seed, not comparable to the
+  5-seed ensemble.
+  - Rows 54 and 55 have the same hash and identical params; the scaling
+    is not recorded in the row. They differ only by timestamp.
+  - Target scaling is the likely cause of the earlier constant output
+    (hypothesis, no controlled rerun).
 
 ## Eligibility
-Rows marked -dirty do not count toward the win/loss decision.
-No deep-model row counts until a clean-tree run after prereg-v1.1.
+Rows marked -dirty do not count toward the win/loss decision. No deep-model
+row counts until a clean-tree run after prereg-v1.1.
