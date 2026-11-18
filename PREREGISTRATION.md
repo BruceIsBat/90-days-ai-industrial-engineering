@@ -41,3 +41,7 @@ Evaluated across 10,000 paired bootstrap resamples on the 100 terminal test engi
 - **Target Benchmark**: Taillard JSSP benchmark instances
 - **Baseline**: Priority Dispatching Rules (FIFO, SPT, MWKR) & OR-Tools CP-SAT solver
 - **Hypothesis**: PPO agent achieves lower makespan ($C_{\max}$) within 100ms inference time budgets compared to heuristic dispatching.
+### Amendment v1.1 (2026-11-18) — Deep Architecture & Schedule Parity
+- **Models Evaluated**: LSTM (`hidden_dim=64`, `num_layers=2`), 1D-CNN (`CMAPSSCNN`), and Transformer encoder (`d_model=64`, `nhead=4`, `num_layers=2`), plus an equal-weight ensemble across the three architectures (`deep_models`).
+- **Training Schedule**: Maximum `150` epochs, early stopping patience `20` on validation MSE, Adam (`lr=1e-3`), `batch_size=256`, `window_size=30`, targets scaled by `1/125.0`, seeds `42–46`.
+- **Decision Rule Unchanged**: Win requires 5-seed ensemble Capped RMSE $\le 16.6662$ and 10,000-resample paired bootstrap 95% CI upper bound $\Delta_{97.5\%} < 0$.
