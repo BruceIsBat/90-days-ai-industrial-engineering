@@ -8,8 +8,7 @@ on the finished prereg; the pushed tag is not rewritten.
 
 ## Ledger rows (results.csv line numbers)
 - Line 2, 2026-10-09, 37413d2-dirty: LightGBM seed 42, 19.489.
-- Line 3, 2026-10-10, 131254c (clean): LightGBM seed 42, 19.4891,
-  50-trial Optuna run. Source of the stale baseline.
+- Line 3 (2026-10-10, `131254c`): LightGBM seed 42. The metric column reads `RMSE`, but per my notes at the time it was computed against uncapped ground truth. The hash was clean, but model files were untracked (`??`), bypassing the git-dirty guard. Does not count.
 - Lines 4-21, 2026-10-10, 131254c-dirty: LightGBM seeds 42-46.
 - Lines 52-53, 2026-10-19, c03885f-dirty: LightGBM 5-seed ensemble
   (capped RMSE 17.5434, NASA 856.05). No uncapped ensemble row yet.

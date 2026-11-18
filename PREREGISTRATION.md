@@ -20,8 +20,11 @@ Evaluated across 10,000 paired bootstrap resamples on the 100 terminal test engi
 3. **Loss**: Candidate model test RMSE is worse than or equal to the LightGBM baseline ($17.5434$).
 
 ### Compute & Hyperparameter Parity
-- Neural architectures receive an identical tuning budget of 50 Optuna trials using the Tree-structured Parzen Estimator (TPE) sampler.
-- Training stopped early if validation loss fails to improve for 20 consecutive epochs.
+- Project 1 evaluates one architecture: an LSTM, with a fixed configuration and no tuning: hidden size 64, 2 layers, learning rate 0.001, batch size 256, window 30, targets divided by 125 during training.
+- Training stops early if validation loss fails to improve for 20 consecutive epochs.
+- The LightGBM baseline was tuned (50 Optuna trials). The LSTM is not. This favors the baseline.
+- Any tuning or other architecture (for example a 1D-CNN) will be added later as a separate, dated amendment, and will not count toward this registration.
+- Other fixed settings: dropout 0.2, maximum 50 epochs, Adam optimizer, MSE loss, validation set = 20% of training engines (split by engine, seed per run). Seeds 42-46.
 
 ---
 

@@ -65,7 +65,6 @@ def run_diagnostics():
 
     # --- TASK 3: Target-Scale Overfit Experiment ---
     print("=== TASK 3: Target-Scale Overfit (y_scaled = y / 125.0) ===")
-    print("PREDICTION: Scaling targets to [0, 1] will eliminate the initial 3000+ MSE gradient shock. The LSTM gates will not saturate, and MSE will rapidly drop smoothly below 0.01 within a fraction of the steps, proving unscaled targets caused the mean-predictor plateau.\n")
     
     model = CMAPSSLSTM(input_dim=14, hidden_dim=64, num_layers=2)
     optimizer = optim.Adam(model.parameters(), lr=1e-3)

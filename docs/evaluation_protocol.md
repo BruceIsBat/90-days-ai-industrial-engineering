@@ -9,7 +9,7 @@
   - `time_cycles` (int)
   - 3 operating settings (`op_setting_1` to `op_setting_3`)
   - 21 sensor measurements (`sensor_1` to `sensor_21`)
-- **Informative Subsets**: In FD001, sensors with zero variance (1, 5, 6, 10, 16, 18, 19) are stripped during feature modeling. The 14 informative sensors are: `2, 3, 4, 7, 8, 9, 11, 12, 13, 14, 15, 17, 20, 21`.
+- **Informative Subsets**: In FD001, the model uses a fixed, hand-specified list of 14 sensors (`INFORMATIVE_SENSORS` in `src/data/features.py`): `2, 3, 4, 7, 8, 9, 11, 12, 13, 14, 15, 17, 20, 21`. Seven sensors are excluded: 1, 5, 10, 16, 18, 19 (exactly zero variance in FD001 train) and 6 (std 0.0014, excluded by judgement as near-constant; it is not exactly flat). No variance threshold is applied in code.
 - **Integrity Validation**:
   - Gaps in operational cycles (must start at 1 and be contiguous $1..N$ with zero missing steps).
   - Ragged trailing delimiter ghost columns are stripped strictly to 26 columns.
@@ -86,9 +86,14 @@ $$\text{NASA Score} = \sum_{i=1}^{N} s_i$$
 
 ## 9. Deviations & Historical Ledger Reconciliation
 
-Per our immutable ledger policy, historical rows in `results.csv` are never modified or purged. The following rows predate the finalized evaluation protocol:
+Per our immutable ledger policy, historical rows in `results.csv` are never modified or purged. Line numbers below are file lines (line 1 is the header).
 
-- **Row 1 (`2026-10-09T14:06:34.125187+00:00`)**: Evaluated against uncapped ground truth with a single seed (`42`). Ran on an uncommitted working tree flagged with `37413d2-dirty`.
-- **Row 2 (`2026-10-10T...`)**: Evaluated against uncapped ground truth with a single seed (`42`). The commit hash (`131254c`) was clean, but model files remained untracked (`??`), bypassing the git-dirty guard. Furthermore, the `strict` flag described PyTorch determinism rather than LightGBM runtime settings.
+- **Line 2 (2026-10-09, `37413d2-dirty`)**: LightGBM seed 42, evaluated against uncapped ground truth. Does not count.
+- **Line 3 (2026-10-10, `131254c`)**: LightGBM seed 42, uncapped ground truth. The hash was clean, but model files were untracked (`??`), bypassing the git-dirty guard. Does not count.
+- **Lines 4-21 (2026-10-10, `131254c-dirty`)**: LightGBM runs, seeds 42-46. Do not count.
+- **Lines 22-36 (`99fa556`)**: replicates. Do not count.
+- **Lines 37-51 (`57b6eb2`, clean)**: 15 rows (5 seeds x 3 metrics), the per-seed LightGBM baseline. These count.
+- **Lines 52-53 (2026-10-19, `c03885f-dirty`)**: LightGBM 5-seed ensemble (capped RMSE 17.5434, NASA 856.05), logged from a dirty tree. Do not count. They will be re-logged from a clean tree, and the re-logged capped RMSE must reproduce 17.5434 to four decimals. If it does not, stop and report, because the 16.6662 threshold depends on that number.
+- **Lines 54-55 (2026-10-20, `4041aef-dirty`)**: LSTM seed 42, exploratory (constant output, then target scaling). Do not count.
 
-**Verdict**: Neither Row 1 nor Row 2 counts toward the pre-registered win/loss decision. They serve exclusively as empirical receipts of single-seed execution and determinism.
+**Verdict**: Only lines 37-51 count. All other rows are retained as receipts and are not eligible for the final win/loss decision.

@@ -9,7 +9,7 @@ import polars as pl
 SENSOR_COLS = [f"sensor_{i}" for i in range(1, 22)]
 SETTINGS_COLS = [f"op_setting_{i}" for i in range(1, 4)]
 
-# In FD001, these sensors are constant/flatline and provide zero variance
+# Sensors kept for modeling. Excluded: 1, 5, 10, 16, 18, 19 (zero variance), 6 (near-constant, std 0.0014)
 INFORMATIVE_SENSORS = [
     "sensor_2", "sensor_3", "sensor_4", "sensor_7", "sensor_8",
     "sensor_9", "sensor_11", "sensor_12", "sensor_13", "sensor_14",

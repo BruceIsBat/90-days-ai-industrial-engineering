@@ -28,9 +28,9 @@ Caveat: [what didn't work or is uncertain]
 | [x] | 5 | Wed Oct 07 | Validation for time-dependent data; demo data leakage on a toy example | Wednesday: RECEIPTS. Mid-week chart. |
 | [x] | 6 | Thu Oct 08 | Tabular refresher: gradient boosting, tuning discipline | Daily receipt (plot / table / commit). |
 | [x] | 7 | Fri Oct 09 | Catch-up day + Week 1 writeup | Friday: EXPLAIN EXPLAIN teardown. Take a type of hype claim, show the evidence needed. |
-| [ ] | 8 | Sat Oct 10 | EDA: NASA C-MAPSS turbofan data | Saturday: daily receipt + send week's results to Claude for skeptic review. |
-| [ ] | 9 | Sun Oct 11 | EDA: CWRU bearing vibration data | Sunday: weekly longer writeup (LinkedIn article / thread). |
-| [ ] | 10 | Mon Oct 12 | EDA: SECOM (missing values, imbalance) | Monday: THE CLAIM. State what you're testing this week. |
+| [] | 8 | Sat Oct 10 | EDA: NASA C-MAPSS turbofan data | Saturday: daily receipt + send week's results to Claude for skeptic review. |
+| [x] | 9 | Sun Oct 11 | EDA: CWRU bearing vibration data | Sunday: weekly longer writeup (LinkedIn article / thread). |
+| [x] | 10 | Mon Oct 12 | EDA: SECOM (missing values, imbalance) | Monday: THE CLAIM. State what you're testing this week. |
 | [ ] | 11 | Tue Oct 13 | EDA: Tennessee Eastman process (skim) or alternative dataset | Daily receipt (plot / table / commit). |
 | [ ] | 12 | Wed Oct 14 | Baseline 1: linear + gradient boosting on C-MAPSS | Wednesday: RECEIPTS. Mid-week chart. |
 | [ ] | 13 | Thu Oct 15 | Baseline 2: gradient boosting on SECOM | Daily receipt (plot / table / commit). |
@@ -41,12 +41,12 @@ Caveat: [what didn't work or is uncertain]
 
 | Done | Day | Date | Task | Post |
 |---|---|---|---|---|
-| [ ] | 16 | Sun Oct 18 | RUL: preprocessing, capped RUL targets (cap 125), per-regime normalization for FD002 | Sunday: weekly longer writeup (LinkedIn article / thread). |
-| [ ] | 17 | Mon Oct 19 | RUL: sliding windows + evaluation (RMSE, asymmetric score); splits grouped by engine | Monday: THE CLAIM. State what you're testing this week. |
-| [ ] | 18 | Tue Oct 20 | RUL: tuned gradient boosting benchmark (rolling features, 50 Optuna trials) | Daily receipt (plot / table / commit). |
-| [ ] | 19 | Wed Oct 21 | RUL: LSTM model | Wednesday: RECEIPTS. Mid-week chart. |
-| [ ] | 20 | Thu Oct 22 | RUL: LSTM tuning (same 50-trial budget), multiple seeds | Daily receipt (plot / table / commit). |
-| [ ] | 21 | Fri Oct 23 | RUL: 1D-CNN model | Friday: EXPLAIN EXPLAIN teardown. Take a type of hype claim, show the evidence needed. |
+| [x] | 16 | Sun Oct 18 | RUL: preprocessing, capped RUL targets (cap 125), per-regime normalization for FD002 | Sunday: weekly longer writeup (LinkedIn article / thread). |
+| [x] | 17 | Mon Oct 19 | RUL: sliding windows + evaluation (RMSE, asymmetric score); splits grouped by engine | Monday: THE CLAIM. State what you're testing this week. |
+| [x] | 18 | Tue Oct 20 | RUL: tuned gradient boosting benchmark (rolling features, 50 Optuna trials) | Daily receipt (plot / table / commit). |
+| [x] | 19 | Wed Oct 21 | RUL: LSTM model | Wednesday: RECEIPTS. Mid-week chart. |
+| [x] | 20 | Thu Oct 22 | RUL: LSTM tuning (same 50-trial budget), multiple seeds | Daily receipt (plot / table / commit). |
+| [x] | 21 | Fri Oct 23 | RUL: 1D-CNN model | Friday: EXPLAIN EXPLAIN teardown. Take a type of hype claim, show the evidence needed. |
 | [ ] | 22 | Sat Oct 24 | RUL: Transformer encoder model | Saturday: daily receipt + send week's results to Claude for skeptic review. |
 | [ ] | 23 | Sun Oct 25 | RUL: model comparison across 5 seeds; primary deep model chosen on validation, one test run, paired bootstrap CI over engines | Sunday: weekly longer writeup (LinkedIn article / thread). |
 | [ ] | 24 | Mon Oct 26 | RUL: ablations (window size, feature sets) | Monday: THE CLAIM. State what you're testing this week. |

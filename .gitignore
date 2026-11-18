@@ -22,3 +22,6 @@ logs/
 checkpoints/
 *.pt
 *.onnx
+
+
+yoruba-ubuntu-storyteller/
