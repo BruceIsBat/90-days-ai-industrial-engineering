@@ -12,6 +12,7 @@ __pycache__/
 env/
 venv/
 xrl-ops/
+yoruba-ubuntu-storyteller/
 
 # Notebooks & IDE
 .ipynb_checkpoints/
@@ -24,5 +25,3 @@ checkpoints/
 *.pt
 *.onnx
 
-
-yoruba-ubuntu-storyteller/
