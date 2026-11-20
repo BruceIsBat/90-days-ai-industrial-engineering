@@ -58,7 +58,7 @@ def load_secom(data_dir: Path):
     y = pd.Series(y)
     unique = y.dropna().unique()
     if set(unique.tolist()) == {-1, 1}:
-        y = (y == -1).astype(np.int64)
+        y = (y == 1).astype(np.int64)
     elif set(unique.tolist()) == {0, 1}:
         y = y.astype(np.int64)
     else:
