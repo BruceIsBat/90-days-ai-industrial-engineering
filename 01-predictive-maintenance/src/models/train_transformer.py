@@ -164,6 +164,20 @@ def train_evaluate_transformer(seed: int, epochs: int, batch_size: int, lr: floa
         notes="Primary capped metric; Transformer encoder",
     )
 
+    log_experiment(
+        project="01-predictive-maintenance",
+        phase="Phase 1",
+        model_name="transformer_baseline",
+        dataset="C-MAPSS_FD001",
+        split="test",
+        seed=seed,
+        metric_name="NASA_Score",
+        metric_value=nasa_score,
+        device=str(device),
+        config=config_payload,
+        notes="NASA PHM08 asymmetric score; capped RUL target",
+    )
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
