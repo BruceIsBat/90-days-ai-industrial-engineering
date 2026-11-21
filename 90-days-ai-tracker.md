@@ -71,7 +71,7 @@ Caveat: [what didn't work or is uncertain]
 
 | Done | Day | Date | Task | Post |
 |---|---|---|---|---|
-| [ ] | 41 | Thu Nov 12 | PINN basics: set up a simple ODE / heat-equation PINN | Daily receipt (plot / table / commit). |
+| [x] | 41 | Thu Nov 12 | PINN basics: set up a simple ODE / heat-equation PINN | Daily receipt (plot / table / commit). |
 | [ ] | 42 | Fri Nov 13 | PINN: loss weighting experiments | Friday: EXPLAIN EXPLAIN teardown. Take a type of hype claim, show the evidence needed. |
 | [ ] | 43 | Sat Nov 14 | PINN: reproduce and document failure modes | Saturday: daily receipt + send week's results to Claude for skeptic review. |
 | [ ] | 44 | Sun Nov 15 | PINN: reproduce a published simple example | Sunday: weekly longer writeup (LinkedIn article / thread). |
