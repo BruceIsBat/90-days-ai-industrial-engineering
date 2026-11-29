@@ -16,10 +16,14 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 from sklearn.metrics import accuracy_score, f1_score
-from sklearn.model_selection import train_test_split
 
 from common.run_logger import log_experiment
-from src.models.cwru_utils import find_cwru_files, load_cwru_record, segment_signal
+from src.models.cwru_utils import (
+    find_cwru_files,
+    load_cwru_record,
+    segment_signal,
+    split_cwru_files,
+)
 
 
 class CWRUCNN(nn.Module):
@@ -66,34 +70,36 @@ def train_cwru_cnn(seed: int = 42, data_dir: str = "data/raw/cwru"):
     if not files:
         raise FileNotFoundError(f"No CWRU files found under {root}.")
 
-    X, y = [], []
-    labels = []
-    for path in files:
-        if not path.is_file():
-            continue
-        signal, _ = load_cwru_record(path)
-        segments = segment_signal(signal, window_size=256, stride=128)
-        label = infer_label_from_path(path)
-        labels.append(label)
-        for seg in segments:
-            X.append(seg)
-            y.append(label)
+    file_labels = [infer_label_from_path(path) for path in files]
+    train_files, test_files = split_cwru_files(files, file_labels, seed=seed)
 
-    if len(X) == 0:
-        raise ValueError(f"No usable CWRU segments were extracted from {root}.")
+    def build_windows(source_files):
+        windows = []
+        window_labels = []
+        for path in source_files:
+            if not path.is_file():
+                continue
+            signal, _ = load_cwru_record(path)
+            segments = segment_signal(signal, window_size=256, stride=128)
+            label = infer_label_from_path(path)
+            for segment in segments:
+                windows.append(segment)
+                window_labels.append(label)
+        return windows, window_labels
 
-    unique_labels = sorted(set(y))
+    X_train, y_train_names = build_windows(train_files)
+    X_test, y_test_names = build_windows(test_files)
+
+    if not X_train or not X_test:
+        raise ValueError("CWRU file split produced no usable training or test windows.")
+
+    unique_labels = sorted(set(y_train_names + y_test_names))
     label_to_idx = {label: idx for idx, label in enumerate(unique_labels)}
-    y_idx = np.asarray([label_to_idx[v] for v in y], dtype=np.int64)
+    y_train = np.asarray([label_to_idx[v] for v in y_train_names], dtype=np.int64)
+    y_test = np.asarray([label_to_idx[v] for v in y_test_names], dtype=np.int64)
 
-    X_arr = np.asarray(X, dtype=np.float32)[:, None, :]
-    X_train, X_test, y_train, y_test = train_test_split(
-        X_arr,
-        y_idx,
-        test_size=0.2,
-        random_state=seed,
-        stratify=y_idx,
-    )
+    X_train = np.asarray(X_train, dtype=np.float32)[:, None, :]
+    X_test = np.asarray(X_test, dtype=np.float32)[:, None, :]
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = CWRUCNN(in_channels=1, num_classes=len(unique_labels)).to(device)

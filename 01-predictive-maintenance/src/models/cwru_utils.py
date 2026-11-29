@@ -113,3 +113,48 @@ def build_feature_matrix(signals: Iterable[np.ndarray]) -> np.ndarray:
         fft_feats = extract_fft_features(sig)
         features.append(np.concatenate([time_feats, fft_feats]))
     return np.asarray(features, dtype=np.float64)
+
+
+def split_cwru_dataset(
+    files: List[Path], test_size: float = 0.2, random_state: int = None
+) -> Tuple[List[Path], List[Path]]:
+    """Split the CWRU dataset files into training and testing sets."""
+    if not files:
+        return [], []
+
+    # Extract labels from file names for stratified splitting
+    labels = [re.sub(r"[^A-Za-z0-9]+", "_", f.stem).strip("_").lower() for f in files]
+
+    # Perform stratified split
+    train_files, test_files = train_test_split(
+        list(zip(files, labels)), test_size=test_size, random_state=random_state, stratify=labels
+    )
+
+    return [f[0] for f in train_files], [f[0] for f in test_files]
+
+
+def split_cwru_files(files: Iterable[Path], labels: Iterable[str], seed: int = 42, test_size: float = 0.2):
+    """Split source CWRU files before window extraction to prevent window leakage."""
+    files = list(files)
+    labels = list(labels)
+    if len(files) != len(labels):
+        raise ValueError("files and labels must have the same length")
+    if len(files) < 2:
+        raise ValueError("Need at least 2 CWRU source files")
+
+    rng = np.random.default_rng(seed)
+    grouped = {}
+    for path, label in zip(files, labels):
+        grouped.setdefault(label, []).append(path)
+
+    train_files = []
+    test_files = []
+    for group in grouped.values():
+        group = list(group)
+        rng.shuffle(group)
+        n_test = max(1, int(round(len(group) * test_size)))
+        n_test = min(n_test, len(group) - 1)
+        test_files.extend(group[:n_test])
+        train_files.extend(group[n_test:])
+
+    return train_files, test_files

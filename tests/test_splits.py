@@ -5,12 +5,14 @@ Unit tests for trajectory-based splitting and piecewise-linear RUL target genera
 
 import numpy as np
 import pytest
+from pathlib import Path
 
 from common.splits import (
     split_trajectories_by_unit,
     get_split_masks,
     compute_rul_piecewise_linear,
 )
+from src.models.cwru_utils import split_cwru_files
 
 
 # ===========================================================================
@@ -170,3 +172,22 @@ def test_rul_invalid_cycles_raise():
 
     with pytest.raises(ValueError, match="strictly positive"):
         compute_rul_piecewise_linear([0, 1, 2])
+
+
+# ===========================================================================
+# Tests for CWRU file splitting
+# ===========================================================================
+
+def test_cwru_source_files_do_not_cross_split():
+    files = [
+        Path("normal_97.mat"), Path("normal_98.mat"),
+        Path("inner_105.mat"), Path("inner_106.mat"),
+        Path("outer_130.mat"), Path("outer_131.mat"),
+        Path("ball_118.mat"), Path("ball_119.mat"),
+    ]
+    labels = ["normal", "normal", "inner", "inner", "outer", "outer", "ball", "ball"]
+
+    train_files, test_files = split_cwru_files(files, labels, seed=42)
+
+    assert set(train_files).isdisjoint(set(test_files))
+    assert set(train_files).union(set(test_files)) == set(files)
