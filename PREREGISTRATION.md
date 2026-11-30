@@ -48,7 +48,7 @@ Evaluated across 10,000 paired bootstrap resamples on the 100 terminal test engi
 
 ---
 
-### Amendment v1.2 (<DATE>, commit <COMMIT>): final-run protocol and disclosures
+### Amendment v1.2 (2026-11-30, commit c813e04): final-run protocol and disclosures
 
 This amendment is written after Amendment v1.1 and after all exploratory results were seen. It does not change the decision rule.
 

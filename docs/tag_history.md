@@ -35,10 +35,10 @@ on the finished prereg; the pushed tag is not rewritten.
 Rows marked -dirty do not count toward the win/loss decision. No deep-model
 row counts until a clean-tree run after prereg-v1.1.
 
-## <DATE>: why deep-model rows were dirty, and the final run
+## 2026-11-30: why deep-model rows were dirty, and the final run
 
 - Cause: the trainers wrote tracked `predictions/*.npy` files before calling `log_experiment`, so `get_git_commit_hash()` saw modified tracked files and appended `-dirty`. Commit messages saying "clean-tree" for deep models were wrong: the ledger hashes show `-dirty` for every LSTM, CNN, Transformer, ensemble and bootstrap row.
 - Fix: untracked `predictions/*.npy` (`git rm --cached`, added to `.gitignore`). Final predictions are archived in the release, not in git.
 - Also found: LSTM checkpoint restore used a shallow `state_dict().copy()` (see PREREGISTRATION.md, Amendment v1.2). Fixed, with a guard test.
-- Final run: tag `final-v1` at commit <COMMIT>, produced by `scripts/run_final.sh`, audited by `scripts/check_ledger.py`.
+- Final run: tag `final-v1` at commit c813e04, produced by `scripts/run_final.sh`, audited by `scripts/check_ledger.py`.
 - Eligibility: only rows with that exact clean hash count. All earlier rows stay in `results.csv` as exploratory history and are not deleted.
