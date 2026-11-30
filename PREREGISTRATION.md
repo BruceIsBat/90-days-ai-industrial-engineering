@@ -45,3 +45,22 @@ Evaluated across 10,000 paired bootstrap resamples on the 100 terminal test engi
 - **Models Evaluated**: LSTM (`hidden_dim=64`, `num_layers=2`), 1D-CNN (`CMAPSSCNN`), and Transformer encoder (`d_model=64`, `nhead=4`, `num_layers=2`), plus an equal-weight ensemble across the three architectures (`deep_models`).
 - **Training Schedule**: Maximum `150` epochs, early stopping patience `20` on validation MSE, Adam (`lr=1e-3`), `batch_size=256`, `window_size=30`, targets scaled by `1/125.0`, seeds `42–46`.
 - **Decision Rule Unchanged**: Win requires 5-seed ensemble Capped RMSE $\le 16.6662$ and 10,000-resample paired bootstrap 95% CI upper bound $\Delta_{97.5\%} < 0$.
+
+---
+
+### Amendment v1.2 (<DATE>, commit <COMMIT>): final-run protocol and disclosures
+
+This amendment is written after Amendment v1.1 and after all exploratory results were seen. It does not change the decision rule.
+
+**Disclosures**
+1. **LSTM checkpoint bug.** `train_lstm.py` kept the "best" checkpoint with `model.state_dict().copy()`, a shallow copy that aliases the live weights. Early stopping therefore evaluated the last-epoch weights, not the best-validation weights. CNN and Transformer cloned correctly. The bug is fixed (cloned snapshot) and guarded by `tests/test_no_shallow_state_copy.py`. Every LSTM row logged before this commit is superseded.
+2. **Dirty hashes.** Trainers wrote tracked `predictions/*.npy` files before logging, so every deep-model row in `results.csv` before this commit carries a `-dirty` hash, including rows from commits whose messages say "clean-tree". Prediction files are now untracked.
+3. **Scope of the preregistration.** Only a single fixed, untuned LSTM was preregistered (50 epochs). The 150-epoch schedule (v1.1), the CNN, the Transformer and the combined ensemble were added after results were seen and are **exploratory**. LSTM tuning (`tune_lstm.py`) was run exploratorily and is not used in the final run.
+4. **Repeated test logging.** The ledger contains multiple test-split RMSE rows per model-seed from reruns during development. They are exploratory and not eligible.
+
+**Final-run protocol (this is the evidence the paper reports)**
+- Run `scripts/run_final.sh` on a clean committed tree. LightGBM is not retrained; its frozen predictions (baseline RMSE 17.5434) are reused.
+- LSTM, CNN and Transformer: seeds 42-46, 150 epochs max, early stopping patience 20, Adam lr 1e-3, batch 256, window 30, targets scaled by 1/125, checkpoint chosen on validation loss only, test evaluated once per run.
+- Eligible rows: `commit_hash` equals the final run commit with no `-dirty` suffix, exactly one test RMSE row per model per seed, verified by `scripts/check_ledger.py`.
+- Verdicts: unchanged (win = RMSE <= 16.6662 and bootstrap upper bound < 0; loss = RMSE >= 17.5434; otherwise inconclusive). Only the LSTM verdict is confirmatory (with the deviations in item 3); CNN, Transformer and the combined ensemble are reported as exploratory.
+- Results are reported whatever they are. If the corrected LSTM no longer wins, the paper says so.

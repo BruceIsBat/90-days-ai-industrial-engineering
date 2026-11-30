@@ -5,6 +5,10 @@ data/processed/
 *.tar.gz
 *.mat
 
+# Generated prediction artifacts (archive via release/Zenodo, do not track:
+# tracked outputs make every run '-dirty' before it is logged)
+01-predictive-maintenance/predictions/*.npy
+
 # Python & Virtual Environments
 __pycache__/
 *.py[cod]

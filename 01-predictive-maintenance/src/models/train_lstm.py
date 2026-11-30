@@ -108,7 +108,7 @@ def train_evaluate_lstm(seed: int, epochs: int, batch_size: int, lr: float, wind
         if val_loss < best_val_loss:
             best_val_loss = val_loss
             patience_counter = 0
-            best_model_state = model.state_dict().copy()
+            best_model_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
         else:
             patience_counter += 1
 
@@ -120,7 +120,7 @@ def train_evaluate_lstm(seed: int, epochs: int, batch_size: int, lr: float, wind
             break
 
     # 6. Test Evaluation
-    model.load_state_dict(best_model_state)
+    model.load_state_dict({k: v.to(device) for k, v in best_model_state.items()})
     model.eval()
     test_preds = []
     test_targets = []
