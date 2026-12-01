@@ -1,0 +1,79 @@
+=== Final run at commit 03f7f2d ===
+Ensemble Capped RMSE: 17.5434
+Ensemble NASA Score:  856.0475
+Ensemble results successfully logged to results.csv.
+--- Training Transformer (Seed 45) on cpu ---
+Epoch 000 | Train MSE: 0.0675 | Val MSE: 0.0418
+Epoch 010 | Train MSE: 0.0147 | Val MSE: 0.0144
+Epoch 020 | Train MSE: 0.0132 | Val MSE: 0.0126
+Epoch 030 | Train MSE: 0.0110 | Val MSE: 0.0139
+Epoch 032 | Train MSE: 0.0104 | Val MSE: 0.0148
+Early stopping at epoch 32. Best Val MSE: 0.0111
+
+[Seed 45] Test Capped RMSE: 13.0163
+[Seed 45] Test NASA Score:  304.5655
+--- Training LSTM (Seed 46) on cpu ---
+Epoch 000 | Train MSE: 0.2286 | Val MSE: 0.1032
+Epoch 010 | Train MSE: 0.0272 | Val MSE: 0.0153
+Epoch 020 | Train MSE: 0.0208 | Val MSE: 0.0124
+Epoch 030 | Train MSE: 0.0176 | Val MSE: 0.0119
+Epoch 040 | Train MSE: 0.0148 | Val MSE: 0.0110
+Epoch 050 | Train MSE: 0.0139 | Val MSE: 0.0113
+Epoch 060 | Train MSE: 0.0124 | Val MSE: 0.0117
+Epoch 070 | Train MSE: 0.0120 | Val MSE: 0.0106
+Epoch 080 | Train MSE: 0.0113 | Val MSE: 0.0122
+Epoch 082 | Train MSE: 0.0111 | Val MSE: 0.0114
+Early stopping at epoch 82. Best Val MSE: 0.0103
+
+[Seed 46] Test Capped RMSE: 13.3088
+[Seed 46] Test NASA Score:  324.4928
+--- Training CNN (Seed 46) on cpu ---
+Epoch 000 | Train MSE: 0.1330 | Val MSE: 0.0436
+Epoch 010 | Train MSE: 0.0252 | Val MSE: 0.0232
+Epoch 020 | Train MSE: 0.0180 | Val MSE: 0.0164
+Epoch 030 | Train MSE: 0.0158 | Val MSE: 0.0148
+Epoch 040 | Train MSE: 0.0140 | Val MSE: 0.0157
+Epoch 050 | Train MSE: 0.0129 | Val MSE: 0.0126
+Epoch 060 | Train MSE: 0.0112 | Val MSE: 0.0137
+Epoch 070 | Train MSE: 0.0097 | Val MSE: 0.0134
+Epoch 077 | Train MSE: 0.0088 | Val MSE: 0.0173
+Early stopping at epoch 77. Best Val MSE: 0.0122
+
+[Seed 46] Test Capped RMSE: 13.8104
+[Seed 46] Test NASA Score:  330.4103
+--- Training Transformer (Seed 46) on cpu ---
+Epoch 000 | Train MSE: 0.0763 | Val MSE: 0.0299
+Epoch 010 | Train MSE: 0.0139 | Val MSE: 0.0113
+Epoch 020 | Train MSE: 0.0121 | Val MSE: 0.0113
+Epoch 030 | Train MSE: 0.0101 | Val MSE: 0.0116
+Epoch 032 | Train MSE: 0.0092 | Val MSE: 0.0140
+Early stopping at epoch 32. Best Val MSE: 0.0108
+
+[Seed 46] Test Capped RMSE: 13.2944
+[Seed 46] Test NASA Score:  324.8642
+Deep ensemble RMSE: 12.8931
+Split-conformal half-width (alpha=0.10): 23.2779
+Held-out engine coverage: 96.0000%
+lstm: ensemble RMSE=13.1670, interval=±24.3131, coverage=92.0000%
+cnn: ensemble RMSE=13.0742, interval=±22.7343, coverage=94.0000%
+transformer: ensemble RMSE=13.1895, interval=±23.5729, coverage=96.0000%
+Paired bootstrap over 100 test engines
+Baseline LightGBM RMSE: 17.5434
+lstm         RMSE=13.1670 delta 95% CI=[-7.0345, -1.7370] relative improvement=24.95% verdict=win
+cnn          RMSE=13.0742 delta 95% CI=[-6.8584, -2.1417] relative improvement=25.48% verdict=win
+transformer  RMSE=13.1895 delta 95% CI=[-7.0080, -1.7598] relative improvement=24.82% verdict=win
+deep_models  RMSE=12.8931 delta 95% CI=[-7.1124, -2.1846] relative improvement=26.51% verdict=win
+
+Per-seed test RMSE (capped), final commit 03f7f2d
+               model   seed_42   seed_43   seed_44   seed_45   seed_46      mean      std
+       lstm_baseline 13.291472 13.519045 13.838632 13.660649 13.308783 13.523716 0.233494
+        cnn_baseline 13.666277 14.588861 14.230171 12.825987 13.810392 13.824338 0.665410
+transformer_baseline 13.415719 13.195765 14.710040 13.016345 13.294395 13.526453 0.677598
+
+Bootstrap verdicts
+lstm         RMSE=13.1670 CI=[-7.0345, -1.7370] verdict=win
+cnn          RMSE=13.0742 CI=[-6.8584, -2.1417] verdict=win
+transformer  RMSE=13.1895 CI=[-7.0080, -1.7598] verdict=win
+deep_models  RMSE=12.8931 CI=[-7.1124, -2.1846] verdict=win
+
+OK: ledger is consistent for 03f7f2d

@@ -42,3 +42,4 @@ row counts until a clean-tree run after prereg-v1.1.
 - Also found: LSTM checkpoint restore used a shallow `state_dict().copy()` (see PREREGISTRATION.md, Amendment v1.2). Fixed, with a guard test.
 - Final run: tag `final-v1` at commit c813e04, produced by `scripts/run_final.sh`, audited by `scripts/check_ledger.py`.
 - Eligibility: only rows with that exact clean hash count. All earlier rows stay in `results.csv` as exploratory history and are not deleted.
+- Run record: the final run used commit 03f7f2d (tag `final-v1`). The line above names the earlier fix commit. `run_final.sh` was interrupted (Ctrl-C) during Transformer seed 45; the remaining runs, ensembles, conformal and bootstrap were run at the same commit with no seed rerun. Log: `logs/final_run_03f7f2d.log`. `scripts/check_ledger.py --commit 03f7f2d` printed OK.

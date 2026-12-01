@@ -28,7 +28,7 @@
 - **Data:** NASA C-MAPSS turbofan engines
 - **Baseline:** Tuned gradient boosting
 - **Metric:** RMSE and the NASA asymmetric score, averaged over 5 seeds
-- **Win:** Deep model beats the baseline by more than seed-to-seed variation
+- **Win:** Deep ensemble RMSE <= 5% below the baseline (<= 16.6662) and the paired engine-bootstrap 95% CI of the difference excludes 0 (see `PREREGISTRATION.md`)
 - **Loss:** Difference is within that variation, or the baseline wins
 
 ### Project 2: Physics-Informed ML (Nov 12 - Dec 6)
@@ -63,11 +63,22 @@ Day-by-day plan: see [`90-days-ai-tracker.md`](90-days-ai-tracker.md).
 
 | Project | Baseline | Best model | Metric | Seeds | Verdict |
 |---|---|---|---|---|---|
-| 1. Predictive Maintenance | - | - | - | - | In progress |
+| 1. Predictive Maintenance | LightGBM, 17.5434 RMSE | LSTM 5-seed ensemble, 13.167 RMSE | Capped RMSE (RUL 125), FD001 | 42-46 | Win (95% CI of difference [-7.03, -1.74]) |
 | 2. Physics-Informed ML | - | - | - | - | Not started |
 | 3. Scheduling | - | - | - | - | Not started |
 
 Raw run logs: [`results.csv`](results.csv) (seed, config, metric for every run).
+
+**Project 1 detail** (final run: commit `03f7f2d`, tag `final-v1`, audited by `scripts/check_ledger.py`; FD001 only; baseline RMSE 17.5434):
+
+| Model | Per-seed RMSE (mean +/- std) | 5-seed ensemble RMSE | 95% CI of RMSE difference | Status |
+|---|---|---|---|---|
+| LSTM | 13.52 +/- 0.23 | 13.167 | [-7.03, -1.74] | confirmatory (disclosed deviations) |
+| 1D-CNN | 13.82 +/- 0.67 | 13.074 | [-6.86, -2.14] | exploratory |
+| Transformer | 13.53 +/- 0.68 | 13.190 | [-7.01, -1.76] | exploratory |
+| Combined (15 models) | - | 12.893 | [-7.11, -2.18] | exploratory |
+
+Rows in `results.csv` before the final commit are exploratory history, not evidence. See `PREREGISTRATION.md` (Amendment v1.2) for deviations and `docs/tag_history.md` for the audit trail.
 
 ## Repo structure
 
