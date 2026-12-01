@@ -12,3 +12,6 @@ Declared before running. Not part of the preregistered Project 1 verdict.
 - CI lower bound > 0: the frozen baseline was under-engineered; the paper says so.
 
 The preregistered verdicts against the frozen 17.5434 baseline are reported unchanged either way.
+
+## Result (commit 9db8913, `logs/lgbm_w30.log`)
+LightGBM w30 5-seed ensemble RMSE 15.8836 (frozen baseline 17.5434). Paired bootstrap, candidate minus LightGBM-w30: LSTM [-5.07, -0.44], CNN [-4.92, -0.70], Transformer [-5.13, -0.27], combined [-5.20, -0.80]. All upper bounds < 0, so by the rule above the deep advantage survives a matched-context baseline. Relative RMSE reduction is about 17-19%, against about 25-27% for the frozen baseline.

@@ -1,0 +1,14 @@
+features: 136 | train rows 16779 | val rows 3852
+[seed 42] RMSE 16.1140 | NASA 672.5
+[seed 43] RMSE 16.0266 | NASA 615.7
+[seed 44] RMSE 16.6046 | NASA 826.4
+[seed 45] RMSE 15.8389 | NASA 615.5
+[seed 46] RMSE 15.9584 | NASA 782.1
+
+LightGBM w30 5-seed ensemble RMSE: 15.8836 (frozen baseline: 17.5434)
+
+Paired bootstrap, candidate minus LightGBM w30 (negative = candidate better):
+  lstm         RMSE=13.1670 CI=[-5.0709, -0.4371]
+  cnn          RMSE=13.0742 CI=[-4.9215, -0.7031]
+  transformer  RMSE=13.1895 CI=[-5.1337, -0.2733]
+  deep_models  RMSE=12.8931 CI=[-5.2039, -0.7990]
