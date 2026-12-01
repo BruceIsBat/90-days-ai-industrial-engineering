@@ -80,6 +80,8 @@ Raw run logs: [`results.csv`](results.csv) (seed, config, metric for every run).
 
 Rows in `results.csv` before the final commit are exploratory history, not evidence. See `PREREGISTRATION.md` (Amendment v1.2) for deviations and `docs/tag_history.md` for the audit trail.
 
+**Reproducing Project 1:** release [`final-v1`](https://github.com/BruceIsBat/90-days-ai-industrial-engineering/releases/tag/final-v1) holds the prediction files (`predictions_final-v1.zip`, no longer tracked in git). To verify the numbers without retraining, check out tag `final-v1` and run `python scripts/check_ledger.py --commit 03f7f2d`. To rerun everything, unzip the predictions into `01-predictive-maintenance/predictions/`, commit any changes so the tree is clean, then run `bash scripts/run_final.sh`.
+
 ## Repo structure
 
 ```
