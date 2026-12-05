@@ -5,6 +5,8 @@ Rule: an item leaves this file only when it is done (commit linked) or deliberat
 
 Format: `- [ ] item | why it matters | revisit by`
 
+**Status (2026-12-01):** not triaged since October. Items with a past "revisit by" date are carried over, not resolved. Triage before Project 2 resumes: tick items that are done (link the commit) or drop them with a reason.
+
 ---
 
 ## Seeds (`common/seeds.py`)
@@ -56,4 +58,4 @@ Format: `- [ ] item | why it matters | revisit by`
 - [ ] Project 3b: hold the dispatcher fixed and vary only RUL information; define predictor quality as a sweep; add a disruption metric; RL checkpoint with a numeric convergence criterion on Day 73
 
 ## Ideas (unvetted)
-- [ ] 
+(none)

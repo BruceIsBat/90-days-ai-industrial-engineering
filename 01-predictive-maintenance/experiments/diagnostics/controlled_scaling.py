@@ -1,5 +1,5 @@
 """
-experiments/test_controlled_scaling.py
+experiments/diagnostics/controlled_scaling.py
 Executes the split mean identification and the controlled scaling overfit test.
 """
 
@@ -13,7 +13,7 @@ import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "01-predictive-maintenance"))
 

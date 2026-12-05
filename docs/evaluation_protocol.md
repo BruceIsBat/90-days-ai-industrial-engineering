@@ -1,5 +1,5 @@
 # Evaluation Protocol: NASA C-MAPSS Turbofan Degradation (FD001)
-**Status: Draft v1**
+**Status: Frozen with `PREREGISTRATION.md` (tag `prereg-v1.1`)**
 
 ---
 

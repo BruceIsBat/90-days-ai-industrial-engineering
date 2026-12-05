@@ -7,7 +7,7 @@
 | `sensor_3` | 6.131150 | `False` | `True` | **MATCH** |
 | `sensor_4` | 9.000605 | `False` | `True` | **MATCH** |
 | `sensor_5` | 0.000000 | `True` | `False` | **MATCH** |
-| `sensor_6` | 0.001389 | `False` | `False` | **MISMATCH** |
+| `sensor_6` | 0.001389 | `False` | `False` | **EXCLUDED (judgement)** |
 | `sensor_7` | 0.885092 | `False` | `True` | **MATCH** |
 | `sensor_8` | 0.070985 | `False` | `True` | **MATCH** |
 | `sensor_9` | 22.082880 | `False` | `True` | **MATCH** |

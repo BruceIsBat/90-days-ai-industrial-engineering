@@ -1,5 +1,5 @@
 """
-experiments/test_overfit.py
+experiments/diagnostics/overfit.py
 Tests whether the LSTM can overfit a 32-sample batch.
 Computes true mean/STD of training labels and compares model MSE to batch variance.
 """
@@ -11,7 +11,7 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "01-predictive-maintenance"))
 

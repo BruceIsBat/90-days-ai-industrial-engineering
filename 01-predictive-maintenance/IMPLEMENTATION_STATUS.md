@@ -10,7 +10,7 @@
 - CWRU `1D-CNN`: implemented, using raw vibration windows.
 - C-MAPSS autoencoder: implemented for reconstruction-based anomaly monitoring.
 - Split-conformal prediction intervals: implemented for C-MAPSS terminal predictions.
-- Deep-ensemble uncertainty: implemented for saved per-seed predictions.
+- Deep-ensemble uncertainty: implemented. In a pre-final-run check the ensemble spread was much smaller than the actual error, so it is not used as an uncertainty estimate; only split-conformal intervals are reported.
 - LightGBM SHAP attribution: implemented as an analysis pipeline.
 - Maintenance-cost threshold analysis: implemented with an explicit false-negative/false-positive cost grid.
 - SECOM quality classifier: implemented as an imputation, scaling, class-balancing logistic-regression baseline.
@@ -22,12 +22,11 @@ The primary target is capped RUL at 125 cycles. Evaluation uses trajectory-isola
 ## Data-dependent status
 
 - C-MAPSS data and prediction artifacts are present.
-- The deep ensemble achieved 12.9781 terminal-test RMSE. Split-conformal coverage at alpha 0.10 was 96.0% with a 23.3967-cycle half-width.
-- The autoencoder flagged 96 of 100 test engines and had Spearman correlation 0.7936 between reconstruction error and test RUL.
+- Final Project 1 results (RMSE, bootstrap, conformal) are in `reports/PUBLICATION_REPORT.md` and the root README, from commit `03f7f2d`. Figures quoted here before 2026-12-01 came from pre-final runs and were removed.
+- Known issue: the autoencoder flags 96 of 100 test engines, and its reconstruction error correlates positively (Spearman 0.79) with test RUL, the opposite of the expected sign. Not interpreted; excluded from the paper.
 - SHAP identified `sensor_4_roll_mean_10` as the largest mean absolute LightGBM feature contribution. The top feature is 6.113488 in mean absolute SHAP value.
-- The maintenance-cost grid selected a 5-cycle replacement threshold with a cost of 1.0 under the configured 10:1 false-negative-to-false-positive cost ratio.
-- CWRU raw data is not present locally, so CWRU pipelines cannot produce a current result until it is downloaded into `data/raw/cwru/`.
-- SECOM data is not present locally, so the SECOM pipeline cannot produce a current result until the dataset and label file are placed in `data/raw/secom/`.
+- The maintenance-cost grid picks the lowest grid threshold (5 cycles). That sits at the edge of the grid, which suggests an edge effect (fewer events at low thresholds) and not a real optimum. The script also trains its own LightGBM model, separate from the frozen baseline. Not cited as a result.
+- CWRU and SECOM results exist in the ledger from exploratory baselines but are not part of the paper: the CWRU split is by window, not by source file, so file-level leakage is possible, and SECOM is an untuned baseline. Raw data for both is not committed.
 
 ## How to run
 

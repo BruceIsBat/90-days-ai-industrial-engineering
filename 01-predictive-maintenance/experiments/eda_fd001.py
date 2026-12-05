@@ -62,7 +62,12 @@ def run_eda():
         "|---|---|---|---|---|",
     ]
     for r in variance_records:
-        status = "MATCH" if r["consistent"] else "MISMATCH"
+        if r["consistent"]:
+            status = "MATCH"
+        elif not r["is_flat"] and not r["in_hardcoded_list"]:
+            status = "EXCLUDED (judgement)"  # varying but excluded on purpose; see docs/evaluation_protocol.md
+        else:
+            status = "MISMATCH"
         table_lines.append(
             f"| `{r['sensor']}` | {r['std']:.6f} | `{r['is_flat']}` | `{r['in_hardcoded_list']}` | **{status}** |"
         )

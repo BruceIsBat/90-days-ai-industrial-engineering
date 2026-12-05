@@ -1,6 +1,6 @@
 """
-experiments/test_dynamics.py
-Executes the reviewer's 3 tasks: 
+experiments/diagnostics/dynamics.py
+Diagnostics for the constant-output LSTM investigation (Oct 2026):
 1. Reproduces the 79.9896 mean from the split arrays.
 2. Prints the per-feature STD of a training batch.
 3. Runs the target-scale overfit experiment.
@@ -14,7 +14,7 @@ import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "01-predictive-maintenance"))
 

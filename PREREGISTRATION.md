@@ -1,13 +1,13 @@
 # Benchmark Pre-Registration: 90 Days of AI in Industrial Engineering
 
 ## Project 1: Remaining Useful Life (RUL) Estimation on NASA C-MAPSS FD001
-- **Status**: Draft v1
-- **Date Registered**: Draft written 2026-10-09; frozen at the commit tagged prereg-v1
+- **Status**: Frozen at tag `prereg-v1.1`; amended by v1.1 and v1.2 below
+- **Date Registered**: Draft written 2026-10-09; the corrected rule was frozen at the commit tagged `prereg-v1.1` (`prereg-v1` holds a superseded baseline, see `docs/tag_history.md`)
 - **Benchmark Baseline**: Audited 5-seed LightGBM ensemble (seeds 42–46) on rolling temporal features
 - **Baseline Performance**: **17.5434 Capped RMSE** (FD001 capped at 125 cycles)
 
 ### Pre-Registered Hypotheses
-We test whether deep sequence architectures (LSTM, 1D-CNN) outperform a tuned gradient-boosted tabular baseline when evaluated under strict trajectory isolation.
+I test whether deep sequence architectures (LSTM, 1D-CNN) outperform a tuned gradient-boosted tabular baseline when evaluated under strict trajectory isolation.
 
 ### Minimum Effect Size
 - **Threshold**: Minimum **5.0% relative improvement** in primary test RMSE over the LightGBM baseline:
@@ -26,21 +26,6 @@ Evaluated across 10,000 paired bootstrap resamples on the 100 terminal test engi
 - Any tuning or other architecture (for example a 1D-CNN) will be added later as a separate, dated amendment, and will not count toward this registration.
 - Other fixed settings: dropout 0.2, maximum 50 epochs, Adam optimizer, MSE loss, validation set = 20% of training engines (split by engine, seed per run). Seeds 42-46.
 
----
-
-## Project 2: Physics-Informed Neural Networks for Chemical Reactor Thermal Dynamics
-- **Status**: Draft, revise before start date
-- **Target System**: Continuous Stirred-Tank Reactor (CSTR) non-linear dynamics
-- **Baseline**: Standard numerical ODE solver (Runge-Kutta 4th order) & unconstrained MLP
-- **Hypothesis**: PINN loss formulation preserves thermodynamic energy conservation bounds under noisy sensor regimes.
-
----
-
-## Project 3: Reinforcement Learning for Job Shop Scheduling (JSSP)
-- **Status**: Draft, revise before start date
-- **Target Benchmark**: Taillard JSSP benchmark instances
-- **Baseline**: Priority Dispatching Rules (FIFO, SPT, MWKR) & OR-Tools CP-SAT solver
-- **Hypothesis**: PPO agent achieves lower makespan ($C_{\max}$) within 100ms inference time budgets compared to heuristic dispatching.
 ### Amendment v1.1 (2026-11-18) — Deep Architecture & Schedule Parity
 - **Models Evaluated**: LSTM (`hidden_dim=64`, `num_layers=2`), 1D-CNN (`CMAPSSCNN`), and Transformer encoder (`d_model=64`, `nhead=4`, `num_layers=2`), plus an equal-weight ensemble across the three architectures (`deep_models`).
 - **Training Schedule**: Maximum `150` epochs, early stopping patience `20` on validation MSE, Adam (`lr=1e-3`), `batch_size=256`, `window_size=30`, targets scaled by `1/125.0`, seeds `42–46`.
@@ -48,7 +33,7 @@ Evaluated across 10,000 paired bootstrap resamples on the 100 terminal test engi
 
 ---
 
-### Amendment v1.2 (2026-11-30, commit c813e04): final-run protocol and disclosures
+### Amendment v1.2 (2026-11-30; fix commit c813e04, final run commit 03f7f2d): final-run protocol and disclosures
 
 This amendment is written after Amendment v1.1 and after all exploratory results were seen. It does not change the decision rule.
 
@@ -64,3 +49,23 @@ This amendment is written after Amendment v1.1 and after all exploratory results
 - Eligible rows: `commit_hash` equals the final run commit with no `-dirty` suffix, exactly one test RMSE row per model per seed, verified by `scripts/check_ledger.py`.
 - Verdicts: unchanged (win = RMSE <= 16.6662 and bootstrap upper bound < 0; loss = RMSE >= 17.5434; otherwise inconclusive). Only the LSTM verdict is confirmatory (with the deviations in item 3); CNN, Transformer and the combined ensemble are reported as exploratory.
 - Results are reported whatever they are. If the corrected LSTM no longer wins, the paper says so.
+
+---
+
+**Editorial correction (2026-12-01), no substantive change.** Amendment v1.1 was misplaced after the Project 3 section; it is moved here under Project 1, where it applies. The header status and tag reference were updated to match `docs/tag_history.md`, and Amendment v1.2 now names the final-run commit. Disclosure added: the LightGBM ensemble RMSE and NASA rows appear twice at commit `03f7f2d` (identical values, `results.csv` lines 388-389 and 412-413). `scripts/check_ledger.py` checks that rows exist, not that they are unique.
+
+---
+
+## Project 2: Physics-Informed Neural Networks for Chemical Reactor Thermal Dynamics
+- **Status**: Draft, revise before start date
+- **Target System**: Continuous Stirred-Tank Reactor (CSTR) non-linear dynamics
+- **Baseline**: Standard numerical ODE solver (Runge-Kutta 4th order) & unconstrained MLP
+- **Hypothesis**: PINN loss formulation preserves thermodynamic energy conservation bounds under noisy sensor regimes.
+
+---
+
+## Project 3: Reinforcement Learning for Job Shop Scheduling (JSSP)
+- **Status**: Draft, revise before start date
+- **Target Benchmark**: Taillard JSSP benchmark instances
+- **Baseline**: Priority Dispatching Rules (FIFO, SPT, MWKR) & OR-Tools CP-SAT solver
+- **Hypothesis**: PPO agent achieves lower makespan ($C_{\max}$) within 100ms inference time budgets compared to heuristic dispatching.

@@ -1,6 +1,0 @@
-model,seeds,ensemble_rmse,nasa_score,bootstrap_ci_low,bootstrap_ci_high,relative_improvement_pct,verdict
-LightGBM ensemble,"42,43,44,45,46",17.5434,856.0475,,,,baseline
-LSTM ensemble,"42,43,44,45,46",13.5476,351.3119,-6.6457,-1.4439,22.78,win
-1D-CNN ensemble,"42,43,44,45,46",13.0742,292.6231,-6.8584,-2.1417,25.48,win
-Transformer ensemble,"42,43,44,45,46",13.1895,309.1782,-7.0080,-1.7598,24.82,win
-Combined deep ensemble,"42,43,44,45,46",12.9781,296.5311,-6.9985,-2.1545,26.02,win

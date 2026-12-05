@@ -1,5 +1,7 @@
 # Physics-Informed Machine Learning
 
+**Status:** warm-up only (a 1-D heat-equation PINN). The project question and dataset are not frozen, and work is paused until after the Project 1 paper.
+
 ## Basic 1-D heat PINN
 
 This project starts with a manufactured-solution implementation of the heat equation:

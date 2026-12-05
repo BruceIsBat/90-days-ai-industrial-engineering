@@ -1,4 +1,4 @@
-# Tag history and execution disclosures (2026-10-20)
+# Tag history and execution disclosures (started 2026-10-20, updated through 2026-12-01)
 
 ## Tag
 `prereg-v1` points at 2653e91, which holds the stale rule (baseline
@@ -40,6 +40,11 @@ row counts until a clean-tree run after prereg-v1.1.
 - Cause: the trainers wrote tracked `predictions/*.npy` files before calling `log_experiment`, so `get_git_commit_hash()` saw modified tracked files and appended `-dirty`. Commit messages saying "clean-tree" for deep models were wrong: the ledger hashes show `-dirty` for every LSTM, CNN, Transformer, ensemble and bootstrap row.
 - Fix: untracked `predictions/*.npy` (`git rm --cached`, added to `.gitignore`). Final predictions are archived in the release, not in git.
 - Also found: LSTM checkpoint restore used a shallow `state_dict().copy()` (see PREREGISTRATION.md, Amendment v1.2). Fixed, with a guard test.
-- Final run: tag `final-v1` at commit c813e04, produced by `scripts/run_final.sh`, audited by `scripts/check_ledger.py`.
+- Final run: tag `final-v1` at commit 03f7f2d (the fix commit is c813e04; this line originally named c813e04 and was corrected 2026-12-01), produced by `scripts/run_final.sh`, audited by `scripts/check_ledger.py`.
 - Eligibility: only rows with that exact clean hash count. All earlier rows stay in `results.csv` as exploratory history and are not deleted.
-- Run record: the final run used commit 03f7f2d (tag `final-v1`). The line above names the earlier fix commit. `run_final.sh` was interrupted (Ctrl-C) during Transformer seed 45; the remaining runs, ensembles, conformal and bootstrap were run at the same commit with no seed rerun. Log: `logs/final_run_03f7f2d.log`. `scripts/check_ledger.py --commit 03f7f2d` printed OK.
+- Run record: `run_final.sh` was interrupted (Ctrl-C) during Transformer seed 45; the remaining runs, ensembles, conformal and bootstrap were run at the same commit with no seed rerun. Log: `logs/final_run_03f7f2d.log`. `scripts/check_ledger.py --commit 03f7f2d` printed OK.
+
+## 2026-12-01: later entries
+- Exploratory baseline check: LightGBM with rolling windows (5, 10, 20, 30). Declared in `docs/EXPLORATORY_lgbm_w30.md` before running; script and declaration committed at 9db8913, result committed at 168b150. All rows at 9db8913 are clean. It does not change the preregistered verdicts.
+- Duplicate rows: the LightGBM ensemble RMSE and NASA rows appear twice at 03f7f2d (identical values). `scripts/check_ledger.py` verifies existence, not uniqueness.
+- Superseded derived reports: `reports/PUBLICATION_REPORT.md` and the derived CSVs written before the final run (summary, regime, engine-error, calibration) quoted pre-final-run numbers (for example LSTM ensemble 13.5476 and combined 12.9781, against 13.1670 and 12.8931 in the final run). The CNN and Transformer numbers were unchanged, consistent with the checkpoint bug affecting only the LSTM. The report was rewritten from the final ledger and the stale CSVs were removed; they are regenerated from the final predictions by the scripts that produce them.
