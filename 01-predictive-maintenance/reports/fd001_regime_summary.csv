@@ -1,0 +1,16 @@
+model,regime,n_engines,rmse,mae,mean_bias,nasa_score
+lightgbm_ensemble,Early Life (RUL > 80),55,15.6555,12.4999,0.5053,206.33
+lightgbm_ensemble,Mid Life (30 < RUL <= 80),20,24.2404,18.7018,13.1463,470.61
+lightgbm_ensemble,Critical (RUL <= 30),25,14.893,9.278,5.7199,179.11
+deep_models_ensemble,Early Life (RUL > 80),55,13.8337,11.3074,-0.612,138.77
+deep_models_ensemble,Mid Life (30 < RUL <= 80),20,17.0234,13.5946,8.877,136.75
+deep_models_ensemble,Critical (RUL <= 30),25,3.4749,2.9332,2.3631,8.94
+lstm_ensemble,Early Life (RUL > 80),55,13.9038,11.4022,-0.8206,142.0
+lstm_ensemble,Mid Life (30 < RUL <= 80),20,17.7315,14.1027,9.1144,147.34
+lstm_ensemble,Critical (RUL <= 30),25,4.0812,3.4333,3.1311,11.02
+cnn_ensemble,Early Life (RUL > 80),55,13.9513,11.3339,-2.1889,135.82
+cnn_ensemble,Mid Life (30 < RUL <= 80),20,17.3665,13.7073,9.0075,147.16
+cnn_ensemble,Critical (RUL <= 30),25,3.7756,3.042,2.6357,9.64
+transformer_ensemble,Early Life (RUL > 80),55,14.4716,11.7718,1.1735,164.39
+transformer_ensemble,Mid Life (30 < RUL <= 80),20,16.719,13.0213,8.5091,136.76
+transformer_ensemble,Critical (RUL <= 30),25,3.3897,2.7408,1.3225,8.03
