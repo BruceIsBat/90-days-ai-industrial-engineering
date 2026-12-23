@@ -49,7 +49,7 @@
 ## 5. Sequence Windowing & Padding Rules
 - **Window Length ($L$)**: Fixed sequence length lookback (e.g., $L = 30$).
 - **Boundary Isolation**: Sliding windows must never cross engine trajectory boundaries.
-- **Short Trajectory Padding**: For test engines where observed lifetime $T_j < L$, sequences must be zero-padded or left-replicated up to $L$ cycles with a corresponding boolean attention mask.
+- **Short Trajectory Padding**: If a test engine has fewer than $L$ observed cycles, its window is zero-padded on the left. No FD001 test engine triggers this (the shortest has 31 cycles and $L = 30$), and none of the models uses an attention mask.
 - **Evaluation Cutoff**: For test engines, only the terminal window ending at $t = T_j$ is evaluated.
 
 ---
