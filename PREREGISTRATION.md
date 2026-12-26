@@ -69,3 +69,12 @@ This amendment is written after Amendment v1.1 and after all exploratory results
 - **Target Benchmark**: Taillard JSSP benchmark instances
 - **Baseline**: Priority Dispatching Rules (FIFO, SPT, MWKR) & OR-Tools CP-SAT solver
 - **Hypothesis**: PPO agent achieves lower makespan ($C_{\max}$) within 100ms inference time budgets compared to heuristic dispatching.
+
+### Amendment v1.3 (2026-12-26): correction of the record about the original preregistration
+
+This amendment corrects item 3 of Amendment v1.2. It does not change the decision rule.
+
+1. The text frozen at `prereg-v1` (commit 95f78f7, 2026-10-10; tagged 2026-10-16 at 2653e91; baseline corrected in c03885f the same day) named the LSTM and the 1D-CNN, promised the neural architectures an identical 50-trial Optuna tuning budget, and set early stopping at 20 epochs. It fixed no model configuration and no maximum number of epochs. `docs/evaluation_protocol.md` gave the window length only as an example (L = 30).
+2. Commit a17c10c (2026-11-18 16:16 +0100), written after deep-model results were seen, removed the tuning-parity sentence and replaced it with a fixed, untuned LSTM configuration and a maximum of 50 epochs. The statement in v1.2 that only a single fixed, untuned LSTM (50 epochs) was preregistered describes that rewritten text, not the text frozen at `prereg-v1`.
+3. The first committed LSTM training script (3cd0e88, 2026-10-21) defaults to 150 epochs.
+4. Consequently no deep-model result is treated as confirmatory. The baseline (17.5434), the threshold (16.6662) and the decision rule were fixed before any deep-model result was logged. The model configurations were not.
