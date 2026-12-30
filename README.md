@@ -1,5 +1,7 @@
 # 90 Days of AI for Industrial & Production Engineering
 
+> **STATUS (corrected 2026-12-26).** The baseline (17.5434), threshold (16.6662) and decision rule were committed before any deep-model result was logged. Model configurations were not. The frozen preregistration named the LSTM and the 1D-CNN, promised the neural architectures 50 Optuna trials each (never carried out for any deep model; an LSTM tuning study was run and its parameters were not used), and fixed no configuration. The fixed untuned LSTM configuration was written into the preregistration on 2026-11-18 (a17c10c), after results. The Transformer and the combined ensemble were never preregistered. No deep-model result is confirmatory; they are reported as "meets the preregistered criterion (exploratory configuration)". See Amendment v1.3 in `PREREGISTRATION.md`.
+
 > **NO EVIDENCE, NO CLAIM.**
 > Every claim in this repo comes with a receipt: a plot, a results table, a commit, or a failure shown openly.
 
@@ -73,10 +75,10 @@ Raw run logs: [`results.csv`](results.csv) (seed, config, metric for every run).
 
 | Model | Per-seed RMSE (mean +/- std) | 5-seed ensemble RMSE | 95% CI of RMSE difference | Status |
 |---|---|---|---|---|
-| LSTM | 13.52 +/- 0.23 | 13.167 | [-7.03, -1.74] | confirmatory (disclosed deviations) |
-| 1D-CNN | 13.82 +/- 0.67 | 13.074 | [-6.86, -2.14] | exploratory |
-| Transformer | 13.53 +/- 0.68 | 13.189 | [-7.01, -1.76] | exploratory |
-| Combined (15 models) | - | 12.893 | [-7.11, -2.18] | exploratory |
+| LSTM | 13.52 +/- 0.23 | 13.167 | [-7.03, -1.74] | meets criterion (exploratory configuration) |
+| 1D-CNN | 13.82 +/- 0.67 | 13.074 | [-6.86, -2.14] | meets criterion (exploratory configuration) |
+| Transformer | 13.53 +/- 0.68 | 13.189 | [-7.01, -1.76] | meets criterion (exploratory configuration) |
+| Combined (15 models) | - | 12.893 | [-7.11, -2.18] | meets criterion (exploratory configuration) |
 
 As of 2026-12-01, 355 of the 439 rows in `results.csv` carry a `-dirty` commit hash. Those, and every other row before the final run, are exploratory history, not evidence. The evidence is the clean rows at commit `03f7f2d` plus the frozen LightGBM baseline. See `PREREGISTRATION.md` (Amendment v1.2) for deviations and `docs/tag_history.md` for the audit trail.
 

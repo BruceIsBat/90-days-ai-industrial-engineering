@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "An evidence-first comparison of deep sequence models and tuned gradient boosting for turbofan RUL prediction (C-MAPSS FD001)"
+type: software
+authors:
+  - given-names: "Ibrahim Keji"
+    family-names: "Awotedu"
+    email: "awoteduibrahim@gmail.com"
+    affiliation: "Independent researcher"
+repository-code: "https://github.com/BruceIsBat/90-days-ai-industrial-engineering"
+license: MIT
+abstract: "Code, run ledger and predictions for a comparison of LSTM, 1D-CNN and Transformer ensembles against tuned LightGBM baselines on NASA C-MAPSS FD001. The paper text is licensed CC BY 4.0."
+keywords:
+  - remaining useful life
+  - predictive maintenance
+  - C-MAPSS
+  - LightGBM
+  - deep learning
+# doi: 10.5281/zenodo.XXXXXXX   <- add when Zenodo or arXiv issues one

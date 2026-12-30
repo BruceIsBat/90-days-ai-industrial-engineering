@@ -3,7 +3,7 @@
 ## Tag
 `prereg-v1` points at 2653e91, which holds the stale rule (baseline
 19.4891, target 18.5146). The corrected rule (baseline 17.5434, target
-16.6662) is in 8868379 / c03885f / 4041aef. Decision: add `prereg-v1.1`
+16.6662) is in c03885f (the first commit to contain it in PREREGISTRATION.md). Decision: add `prereg-v1.1`
 on the finished prereg; the pushed tag is not rewritten.
 
 ## Ledger rows (results.csv line numbers)
